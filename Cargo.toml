@@ -1,0 +1,42 @@
+[package]
+name = "arp"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-CPU Morton radix BVH, AABB tree, ray-simplex queries, and spatial pyramids (inspired by Jean Arp)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/apetrock/arp"
+homepage = "https://apetrock.github.io/#/libgaudi"
+readme = "README.md"
+keywords = ["bvh", "morton", "spatial", "aabb", "ray-tracing"]
+categories = ["algorithms", "graphics", "mathematics"]
+
+[features]
+default = []
+asawa = ["dep:asawa"]
+
+[dependencies]
+asawa = { git = "https://github.com/apetrock/asawa", optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false }
+
+[[test]]
+name = "asawa_spatial"
+required-features = ["asawa"]
+
+[[example]]
+name = "export_arp_visual_tests"
+required-features = ["asawa"]
+
+[[example]]
+name = "export_graph_toy"
+required-features = ["asawa"]
+
+[[example]]
+name = "bench_mg_vs_bf"
+required-features = ["asawa"]
+
+[[bench]]
+name = "mg_vs_arp"
+harness = false
+required-features = ["asawa"]
