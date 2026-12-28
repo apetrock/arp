@@ -109,6 +109,7 @@ fn main() -> std::io::Result<()> {
         enable_isotopy_guard: true,
         max_split_iters: 4,
         max_collapse_iters: 4,
+        ..GraphDynamicConfig::default()
     };
     let mut dyn_graph =
         GraphDynamic::with_index(cfg.clone(), Box::new(BvhProximityIndex::<2>::default()));
